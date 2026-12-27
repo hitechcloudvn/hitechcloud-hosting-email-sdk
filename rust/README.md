@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Hosting & Email. Async (Tokio + reqwest with r
 
 ```toml
 [dependencies]
-hitechcloud-hosting-email = { git = "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk" }
+hitechcloud-hosting-email = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
