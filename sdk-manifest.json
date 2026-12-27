@@ -1,0 +1,898 @@
+{
+  "key": "hosting-email",
+  "title": "HiTechCloud Hosting & Email",
+  "summary_en": "Manage V-Hosting, HiTechMail/vMail/Email Server and SSL certificates through the User API: hosting power and reinstall, mail gateway, certificate orders and reissue.",
+  "summary_vi": "Quản lý V-Hosting, HiTechMail/vMail/Email Server và chứng chỉ SSL qua User API: nguồn và cài lại hosting, cổng lọc thư, đặt mua và cấp lại chứng chỉ.",
+  "products": [
+    "/email-server",
+    "/google-workspace",
+    "/hitechmail",
+    "/ssl-certificates",
+    "/v-hosting",
+    "/vmail"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "v-hosting",
+      "title": "V-Hosting",
+      "page": "/v-hosting",
+      "categories": [
+        "v---hosting",
+        "40-nvme-hosting"
+      ]
+    },
+    {
+      "key": "hitechmail",
+      "title": "HiTechMail",
+      "page": "/hitechmail",
+      "categories": [
+        "hitechmail"
+      ]
+    },
+    {
+      "key": "vmail",
+      "title": "vMail",
+      "page": "/vmail",
+      "categories": [
+        "vmail---email-t-n-mi-n-gi--r-"
+      ]
+    },
+    {
+      "key": "email-server",
+      "title": "Email Server",
+      "page": "/email-server",
+      "categories": [
+        "email-server"
+      ]
+    },
+    {
+      "key": "google-workspace",
+      "title": "Google Workspace",
+      "page": "/google-workspace",
+      "categories": [
+        "google-workspace"
+      ]
+    },
+    {
+      "key": "ssl-certificates",
+      "title": "SSL Certificates",
+      "page": "/ssl-certificates",
+      "categories": [
+        "sectigo-ssl",
+        "digicert-ssl",
+        "globalsign-ssl-certifcates",
+        "code-signing-certificate",
+        "ssl"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "certificate",
+      "group": "sslCertificates",
+      "method": "GET",
+      "path": "/certificate",
+      "summary_en": "List SSL Certificates",
+      "summary_vi": "List SSL Certificates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificateDetails",
+      "group": "sslCertificates",
+      "method": "GET",
+      "path": "/certificate/{id}",
+      "summary_en": "Certificate details",
+      "summary_vi": "Certificate details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificateCrt",
+      "group": "sslCertificates",
+      "method": "GET",
+      "path": "/certificate/{id}/crt",
+      "summary_en": "Download certificate",
+      "summary_vi": "Download certificate",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificateProducts",
+      "group": "sslCertificates",
+      "method": "GET",
+      "path": "/certificate/order",
+      "summary_en": "List available certificates",
+      "summary_vi": "List available certificates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificateOrder",
+      "group": "sslCertificates",
+      "method": "POST",
+      "path": "/certificate/order",
+      "summary_en": "Order new certificates",
+      "summary_vi": "Order new certificates",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "product_id",
+          "type": "integer",
+          "required": false,
+          "description": "Certificate product ID"
+        },
+        {
+          "name": "csr",
+          "type": "string",
+          "required": false,
+          "description": "Domain name"
+        },
+        {
+          "name": "years",
+          "type": "integer",
+          "required": false,
+          "description": "Number of years"
+        },
+        {
+          "name": "pay_method",
+          "type": "integer",
+          "required": false,
+          "description": "Payment method ID"
+        },
+        {
+          "name": "approver_email",
+          "type": "string",
+          "required": false,
+          "description": "Email addres used in domain validation"
+        },
+        {
+          "name": "admin",
+          "type": "integer",
+          "required": false,
+          "description": "Admin contact ID"
+        },
+        {
+          "name": "tech",
+          "type": "integer",
+          "required": false,
+          "description": "Tech contact ID"
+        },
+        {
+          "name": "billing",
+          "type": "integer",
+          "required": false,
+          "description": "Billing contact ID"
+        },
+        {
+          "name": "organization",
+          "type": "array",
+          "required": false,
+          "description": "Organization details"
+        },
+        {
+          "name": "software",
+          "type": "integer",
+          "required": false,
+          "description": "Server/Software ID"
+        },
+        {
+          "name": "data",
+          "type": "array",
+          "required": false,
+          "description": "Addditional data required for some products"
+        },
+        {
+          "name": "aff_id",
+          "type": "integer",
+          "required": false,
+          "description": "Affiliate ID"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "certificateSoftware",
+      "group": "sslCertificates",
+      "method": "GET",
+      "path": "/certificate/order/{product_id}/software",
+      "summary_en": "List server software for certificates",
+      "summary_vi": "List server software for certificates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "getinstall",
+      "group": "hostingServices",
+      "method": "GET",
+      "path": "/service/{id}/reinstall",
+      "summary_en": "Reinstal Details",
+      "summary_vi": "Reinstal Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "reinstall",
+      "group": "hostingServices",
+      "method": "POST",
+      "path": "/service/{id}/reinstall",
+      "summary_en": "Reinstall Server",
+      "summary_vi": "Reinstall Server",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "profile",
+          "type": "integer",
+          "required": false,
+          "description": "Vivamus porta consectetur sem sit amet pharetra"
+        },
+        {
+          "name": "rootpassword",
+          "type": "string",
+          "required": false,
+          "description": "Mauris feugiat in ipsum sit amet volutpat."
+        },
+        {
+          "name": "adminuser",
+          "type": "string",
+          "required": false,
+          "description": "Donec in aliquet erat. Etiam vitae faucibus odio. In luctus"
+        },
+        {
+          "name": "userpassword",
+          "type": "string",
+          "required": false,
+          "description": "Sed in tortor consequat, ullamcorper ex in"
+        },
+        {
+          "name": "packageselection",
+          "type": "string",
+          "required": false,
+          "description": "Duis commodo egestas justo a cursus."
+        },
+        {
+          "name": "extra1",
+          "type": "string",
+          "required": false,
+          "description": "Morbi dictum faucibus lectus."
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "status",
+      "group": "hostingServices",
+      "method": "GET",
+      "path": "/service/{id}/status",
+      "summary_en": "Server Power status",
+      "summary_vi": "Server Power status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status2",
+      "group": "daouSignSsl",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl/status",
+      "summary_en": "Certificate Status",
+      "summary_vi": "Certificate Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dcvMethods",
+      "group": "daouSignSsl",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl/dcv-methods",
+      "summary_en": "Supported DCV Methods",
+      "summary_vi": "Supported DCV Methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificate2",
+      "group": "daouSignSsl",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl/certificate",
+      "summary_en": "Download Certificate",
+      "summary_vi": "Download Certificate",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status3",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/status",
+      "summary_en": "Certificate Status",
+      "summary_vi": "Certificate Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dcvMethods2",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/dcv-methods",
+      "summary_en": "Supported DCV Methods",
+      "summary_vi": "Supported DCV Methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificate3",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/certificate",
+      "summary_en": "Download Certificate",
+      "summary_vi": "Download Certificate",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "authInfo",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/auth-info",
+      "summary_en": "Validation Details",
+      "summary_vi": "Validation Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dcvStatus",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/dcv-status",
+      "summary_en": "DCV Status",
+      "summary_vi": "DCV Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "changeDcvMethod",
+      "group": "webNicSsl",
+      "method": "POST",
+      "path": "/service/{id}/webnic_ssl/change-dcv-method",
+      "summary_en": "Change DCV Method",
+      "summary_vi": "Change DCV Method",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "method",
+          "type": "string",
+          "required": true,
+          "description": "Target DCV method (dns, http/file or email)"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "description": "Approver email (required when switching to email validation)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "resendApproverEmail",
+      "group": "webNicSsl",
+      "method": "POST",
+      "path": "/service/{id}/webnic_ssl/resend-approver-email",
+      "summary_en": "Resend Approver Email",
+      "summary_vi": "Resend Approver Email",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "decodeCsr",
+      "group": "webNicSsl",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl/csr",
+      "summary_en": "Decode CSR",
+      "summary_vi": "Decode CSR",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "generateCsr",
+      "group": "webNicSsl",
+      "method": "POST",
+      "path": "/service/{id}/webnic_ssl/generate-csr",
+      "summary_en": "Generate CSR",
+      "summary_vi": "Generate CSR",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "commonName",
+          "type": "string",
+          "required": false,
+          "description": "Common name (defaults to the service domain)"
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": false,
+          "description": "2-letter ISO country code"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "description": "State/province"
+        },
+        {
+          "name": "locality",
+          "type": "string",
+          "required": false,
+          "description": "Locality/city"
+        },
+        {
+          "name": "organizationName",
+          "type": "string",
+          "required": false,
+          "description": "Organization name"
+        },
+        {
+          "name": "keySize",
+          "type": "integer",
+          "required": false,
+          "description": "RSA key size (2048 or 4096)"
+        },
+        {
+          "name": "sanfield",
+          "type": "array",
+          "required": false,
+          "description": "Subject Alternative Names (defaults to the stored SAN list)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "reset",
+      "group": "hostingServices",
+      "method": "POST",
+      "path": "/service/{id}/reset",
+      "summary_en": "Reset Server",
+      "summary_vi": "Reset Server",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "bandwidth",
+      "group": "hostingServices",
+      "method": "GET",
+      "path": "/service/{id}/bandwidth",
+      "summary_en": "Server Bandwidth",
+      "summary_vi": "Server Bandwidth",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status4",
+      "group": "webNicSslV3",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl_v3/status",
+      "summary_en": "Certificate Status",
+      "summary_vi": "Certificate Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dcvMethods3",
+      "group": "webNicSslV3",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl_v3/dcv-methods",
+      "summary_en": "Supported DCV Methods",
+      "summary_vi": "Supported DCV Methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificate4",
+      "group": "webNicSslV3",
+      "method": "GET",
+      "path": "/service/{id}/webnic_ssl_v3/certificate",
+      "summary_en": "Download Certificate",
+      "summary_vi": "Download Certificate",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status5",
+      "group": "daouSignSslV2",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl_v2/status",
+      "summary_en": "Certificate Status",
+      "summary_vi": "Certificate Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dcvMethods4",
+      "group": "daouSignSslV2",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl_v2/dcv-methods",
+      "summary_en": "Supported DCV Methods",
+      "summary_vi": "Supported DCV Methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "certificate5",
+      "group": "daouSignSslV2",
+      "method": "GET",
+      "path": "/service/{id}/daousign_ssl_v2/certificate",
+      "summary_en": "Download Certificate",
+      "summary_vi": "Download Certificate",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "config",
+      "group": "hiTechCloudPmg",
+      "method": "GET",
+      "path": "/service/{id}/htcpmg/config",
+      "summary_en": "Mail filtering configuration",
+      "summary_vi": "Mail filtering configuration",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "adddomain",
+      "group": "hiTechCloudPmg",
+      "method": "POST",
+      "path": "/service/{id}/htcpmg/domains",
+      "summary_en": "Add a domain",
+      "summary_vi": "Add a domain",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "description": "Domain to protect"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "transport",
+      "group": "hiTechCloudPmg",
+      "method": "POST",
+      "path": "/service/{id}/htcpmg/transport",
+      "summary_en": "Set target mail server",
+      "summary_vi": "Set target mail server",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "description": "Domain to change"
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "description": "Target mail server, hostname or IP"
+        },
+        {
+          "name": "port",
+          "type": "integer",
+          "required": false,
+          "description": "Target port, default 25"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "stats",
+      "group": "hiTechCloudPmg",
+      "method": "GET",
+      "path": "/service/{id}/htcpmg/stats",
+      "summary_en": "Mail statistics",
+      "summary_vi": "Mail statistics",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud Hosting & Email SDK
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Manage V-Hosting, HiTechMail/vMail/Email Server and SSL certificates through the User API: hosting power and reinstall, mail gateway, certificate orders and reissue.
+
+Official SDKs for **HiTechCloud Hosting & Email** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 42 endpoints in 8 groups, all generated from one manifest so every language behaves the same.
+
+| | |
+|---|---|
+| API base URL | `https://api.hitechcloud.vn/api` |
+| Authentication | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Portal (keys, settings) | <https://my.hitechcloud.vn> |
+| Documentation | <https://developers.hitechcloud.vn/user-api> |
+| Products | [/email-server](https://hitechcloud.vn/email-server), [/google-workspace](https://hitechcloud.vn/google-workspace), [/hitechmail](https://hitechcloud.vn/hitechmail), [/ssl-certificates](https://hitechcloud.vn/ssl-certificates), [/v-hosting](https://hitechcloud.vn/v-hosting), [/vmail](https://hitechcloud.vn/vmail) |
+| Laravel package | [hitechcloudvn/hitechcloud-hosting-email-laravel](https://github.com/hitechcloudvn/hitechcloud-hosting-email-laravel) |
+
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_API_URL` | Base URL (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
+
+## Install
+
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+
+| Language | Install |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/releases/download/v0.1.0/hitechcloud-hosting-email-0.1.0.tgz` |
+| Python 3.9+ | `pip install "hitechcloud-hosting-email @ git+https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk@v0.1.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/go@v0.1.0` |
+| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk"}` to `repositories`, then `composer require hitechcloud/hosting-email-sdk:^0.1` |
+| Java 17+ | download `hitechcloud-hosting-email-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-hosting-email:0.1.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.HostingEmail.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.HostingEmail` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-hosting-email", git: "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `hitechcloud-hosting-email = { git = "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk", tag = "v0.1.0" }` |
+
+## Quick start
+
+**TypeScript**
+
+```ts
+import { HostingEmail } from "hitechcloud-hosting-email";
+
+const client = new HostingEmail({ apiKey: process.env.HITECHCLOUD_TOKEN });
+const result = await client.sslCertificates.certificate();
+```
+
+**Python**
+
+```python
+from hitechcloud_hosting_email import HostingEmail
+
+client = HostingEmail()  # reads HITECHCLOUD_* from the environment
+result = client.ssl_certificates.certificate()
+```
+
+**Go**
+
+```go
+client, err := hostingemail.NewClient(hostingemail.Options{}) // reads HITECHCLOUD_*
+result, err := client.SslCertificates.Certificate(ctx)
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+
+## Products
+
+Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python) or `ServicesByProduct(ctx, key)` (Go); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
+
+| Key | Product | Portal categories |
+|---|---|---|
+| `v-hosting` | [V-Hosting](https://hitechcloud.vn/v-hosting) | `v---hosting`, `40-nvme-hosting` |
+| `hitechmail` | [HiTechMail](https://hitechcloud.vn/hitechmail) | `hitechmail` |
+| `vmail` | [vMail](https://hitechcloud.vn/vmail) | `vmail---email-t-n-mi-n-gi--r-` |
+| `email-server` | [Email Server](https://hitechcloud.vn/email-server) | `email-server` |
+| `google-workspace` | [Google Workspace](https://hitechcloud.vn/google-workspace) | `google-workspace` |
+| `ssl-certificates` | [SSL Certificates](https://hitechcloud.vn/ssl-certificates) | `sectigo-ssl`, `digicert-ssl`, `globalsign-ssl-certifcates`, `code-signing-certificate`, `ssl` |
+
+## Endpoints
+
+| Group | Method | Path | Description |
+|---|---|---|---|
+| `sslCertificates` | GET | `/certificate` | List SSL Certificates |
+| `sslCertificates` | GET | `/certificate/{id}` | Certificate details |
+| `sslCertificates` | GET | `/certificate/{id}/crt` | Download certificate |
+| `sslCertificates` | GET | `/certificate/order` | List available certificates |
+| `sslCertificates` | POST | `/certificate/order` | Order new certificates **(real, billable or irreversible)** |
+| `sslCertificates` | GET | `/certificate/order/{product_id}/software` | List server software for certificates |
+| `services` | GET | `/service` | List services |
+| `services` | GET | `/service/{id}` | Service details |
+| `services` | GET | `/service/{id}/methods` | List service methods |
+| `services` | POST | `/service/{id}/cancel` | Cancel Service **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/label` | Service label |
+| `services` | POST | `/service/{id}/label` | Change service label |
+| `services` | POST | `/service/{id}/renew` | Manual Service Renew **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/cycle` | List Billing Cycle |
+| `services` | POST | `/service/{id}/cycle` | Change Billing Cycle |
+| `hostingServices` | GET | `/service/{id}/reinstall` | Reinstal Details |
+| `hostingServices` | POST | `/service/{id}/reinstall` | Reinstall Server **(real, billable or irreversible)** |
+| `hostingServices` | GET | `/service/{id}/status` | Server Power status |
+| `hostingServices` | POST | `/service/{id}/reset` | Reset Server **(real, billable or irreversible)** |
+| `hostingServices` | GET | `/service/{id}/bandwidth` | Server Bandwidth |
+| `daouSignSsl` | GET | `/service/{id}/daousign_ssl/status` | Certificate Status |
+| `daouSignSsl` | GET | `/service/{id}/daousign_ssl/dcv-methods` | Supported DCV Methods |
+| `daouSignSsl` | GET | `/service/{id}/daousign_ssl/certificate` | Download Certificate |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/status` | Certificate Status |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/dcv-methods` | Supported DCV Methods |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/certificate` | Download Certificate |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/auth-info` | Validation Details |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/dcv-status` | DCV Status |
+| `webNicSsl` | POST | `/service/{id}/webnic_ssl/change-dcv-method` | Change DCV Method |
+| `webNicSsl` | POST | `/service/{id}/webnic_ssl/resend-approver-email` | Resend Approver Email |
+| `webNicSsl` | GET | `/service/{id}/webnic_ssl/csr` | Decode CSR |
+| `webNicSsl` | POST | `/service/{id}/webnic_ssl/generate-csr` | Generate CSR |
+| `webNicSslV3` | GET | `/service/{id}/webnic_ssl_v3/status` | Certificate Status |
+| `webNicSslV3` | GET | `/service/{id}/webnic_ssl_v3/dcv-methods` | Supported DCV Methods |
+| `webNicSslV3` | GET | `/service/{id}/webnic_ssl_v3/certificate` | Download Certificate |
+| `daouSignSslV2` | GET | `/service/{id}/daousign_ssl_v2/status` | Certificate Status |
+| `daouSignSslV2` | GET | `/service/{id}/daousign_ssl_v2/dcv-methods` | Supported DCV Methods |
+| `daouSignSslV2` | GET | `/service/{id}/daousign_ssl_v2/certificate` | Download Certificate |
+| `hiTechCloudPmg` | GET | `/service/{id}/htcpmg/config` | Mail filtering configuration |
+| `hiTechCloudPmg` | POST | `/service/{id}/htcpmg/domains` | Add a domain |
+| `hiTechCloudPmg` | POST | `/service/{id}/htcpmg/transport` | Set target mail server |
+| `hiTechCloudPmg` | GET | `/service/{id}/htcpmg/stats` | Mail statistics |
+
+Call any other path with the generic `request` method of each client.
+
+## Errors
+
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error": ["<code>"]}`.
+## Development
+
+The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
+
+## Related
+
+[HiTechCloud User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk) · [CLI](https://github.com/hitechcloudvn/hitechcloud-cli) · [Developer docs](https://developers.hitechcloud.vn/sdk) · [Customer MCP](https://developers.hitechcloud.vn/mcp-khach-hang)
+
+## License
+
+[MIT](LICENSE)
