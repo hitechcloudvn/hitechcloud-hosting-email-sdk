@@ -34,7 +34,7 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/releases/download/v0.1.0/hitechcloud-hosting-email-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-hosting-email @ git+https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-hosting-email @ git+https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-hosting-email-sdk/go@v0.1.0` |
 | PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-hosting-email-sdk"}` vào `repositories`, rồi `composer require hitechcloud/hosting-email-sdk:^0.1` |
 | Java 17+ | tải `hitechcloud-hosting-email-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-hosting-email:0.1.0` khi đã đăng) |
