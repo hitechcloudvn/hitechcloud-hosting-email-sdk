@@ -577,5 +577,19 @@ namespace HiTechCloud.HostingEmail.Tests
             var c = new HostingEmailClient(new ClientOptions { Environment = k => env.TryGetValue(k, out var v) ? v : null });
             Assert.Equal("https://example.test/base", c.Transport.BaseUrl);
         }
+
+        [Fact]
+        public void BaseUrlPresets()
+        {
+            Func<string, string?> none = _ => null;
+            Assert.Equal("https://ote.hitechcloud.vn/api", new HostingEmailClient(new ClientOptions { BaseUrl = "ote", Environment = none }).Transport.BaseUrl);
+            Assert.Equal("https://api.hitechcloud.vn/api", new HostingEmailClient(new ClientOptions { BaseUrl = "Production", Environment = none }).Transport.BaseUrl);
+            var env = new Dictionary<string, string> { ["HITECHCLOUD_ENV"] = "ote" };
+            Func<string, string?> lookup = k => env.TryGetValue(k, out var v) ? v : null;
+            Assert.Equal("https://ote.hitechcloud.vn/api", new HostingEmailClient(new ClientOptions { Environment = lookup }).Transport.BaseUrl);
+            env["HITECHCLOUD_API_URL"] = "production";
+            Assert.Equal("https://api.hitechcloud.vn/api", new HostingEmailClient(new ClientOptions { Environment = lookup }).Transport.BaseUrl);
+            Assert.Throws<ConfigurationException>(() => new HostingEmailClient(new ClientOptions { BaseUrl = "staging", Environment = none }));
+        }
     }
 }
