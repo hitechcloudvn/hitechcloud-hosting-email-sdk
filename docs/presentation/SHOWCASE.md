@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-hosting-email-sdk-en.pptx) · [PDF](hitechclo
 | Certificates are renewed after the browser warning appears | A script lists certificates and orders the next one in time |
 | Mail routing is changed in a separate gateway panel | Filtering, domains and target mail servers are API calls |
 | The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
-| Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## Hosting, mail and certificates
 

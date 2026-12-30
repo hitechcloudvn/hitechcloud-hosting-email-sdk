@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-hosting-email-sdk-vi.pptx) · [PDF](hitechc
 | Chỉ gia hạn chứng chỉ khi trình duyệt đã cảnh báo | Script liệt kê chứng chỉ và đặt mua bản mới đúng lúc |
 | Đổi định tuyến thư phải vào bảng quản lý cổng lọc riêng | Cấu hình lọc, tên miền và máy chủ đích đều là lời gọi API |
 | Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
-| Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Hosting, thư và chứng chỉ
 
